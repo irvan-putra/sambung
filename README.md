@@ -2,6 +2,8 @@
 
 *sambung* is Indonesian for "connect".
 
+The roadmap is the [Roadmap ideas](#roadmap-ideas): one line per item, each pointing at its issue.
+
 sambung is a **manual AI handoff** tool: it packs a request from an app into a
 plain-text brief that *you* carry to any assistant you already use (paste it,
 or share it through the Android share sheet), then checks the assistant's
