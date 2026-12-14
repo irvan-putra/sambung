@@ -99,7 +99,7 @@ release before publishing.
 
 ## Roadmap ideas
 
-- **Awaiting-reply pill (idea).** An exchange pauses in the middle by design: you build a brief, carry it to an assistant, and come back with the reply. While an exchange is waiting for that reply, show an Android 16 Live Update (promoted ongoing notification): the task name as the status-bar chip, with one action that opens the reply box. It shows only for an exchange you actually started and carried out, clears when the reply is checked or the exchange is discarded, and never reminds you on its own. Below Android 16 it degrades to the normal ongoing notification. Background: [Continue Reading pill](https://vanipy.com/kaji/continue-reading-pill/). Nothing built. Tracked as issue #1.
+- **Awaiting-reply pill (idea).** An exchange pauses in the middle by design: you build a brief, carry it to an assistant, and come back with the reply. While an exchange is waiting for that reply, show an Android 16 Live Update (promoted ongoing notification): the task name as the status-bar chip, with one action that opens the reply box. It shows only for an exchange you actually started and carried out, clears when the reply is checked or the exchange is discarded, and never reminds you on its own. Below Android 16 it degrades to the normal ongoing notification. Background: [Continue Reading pill](https://vanipy.com/kaji/continue-reading-pill/). Nothing built. Tracked as issue #2.
 
 ## License
 
