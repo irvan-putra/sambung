@@ -224,4 +224,22 @@ class MainActivityTest {
 
         assertEquals("no answer is not an answer", 1, a.shareDeliveryAttempts)
     }
+
+    @Test
+    fun aShareWithNothingInItIsIgnored() {
+        val a = activity(shareIntent(""))
+
+        assertNull("an empty share hands nothing over", lastScript(a))
+    }
+
+    @Test
+    fun anAnswerWithNothingPendingIsIgnored() {
+        val a = activity()
+
+        a.onShareDelivered("not-ready")
+        shadowOf(android.os.Looper.getMainLooper()).idle()
+
+        assertEquals("there is nothing to retry", 0, a.shareDeliveryAttempts)
+        assertNull("and no script was run", lastScript(a))
+    }
 }
