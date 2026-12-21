@@ -23,11 +23,12 @@ import org.robolectric.shadows.ShadowToast
 @Config(sdk = [32])
 class MainActivityTest {
 
-    private fun activity(intent: Intent? = null): MainActivity {
-        val controller = Robolectric.buildActivity(MainActivity::class.java)
-        if (intent != null) controller.withIntent(intent)
-        return controller.setup().get()
-    }
+    private fun activity(intent: Intent? = null): MainActivity =
+        if (intent == null) {
+            Robolectric.buildActivity(MainActivity::class.java).setup().get()
+        } else {
+            Robolectric.buildActivity(MainActivity::class.java, intent).setup().get()
+        }
 
     private fun bridgeOf(a: MainActivity): Any =
         shadowOf(a.webView).getJavascriptInterface("SambungBridge")
@@ -151,9 +152,10 @@ class MainActivityTest {
 
     @Test
     fun aSecondShareArrivesThroughOnNewIntent() {
-        val a = activity()
+        val controller = Robolectric.buildActivity(MainActivity::class.java).setup()
+        val a = controller.get()
 
-        a.onNewIntent(shareIntent("second words"))
+        controller.newIntent(shareIntent("second words"))
 
         val script = lastScript(a)
         assertNotNull("a share that arrives while the app is open is handed over too", script)
