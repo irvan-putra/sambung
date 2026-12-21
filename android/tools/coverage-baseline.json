@@ -1,0 +1,22 @@
+{
+ "totals": {
+  "instructions": 336,
+  "branches": 22,
+  "functions": 19,
+  "lines": 60
+ },
+ "files": {
+  "instructions": {
+   "com/vanipy/sambung/MainActivity.kt": 336
+  },
+  "branches": {
+   "com/vanipy/sambung/MainActivity.kt": 22
+  },
+  "functions": {
+   "com/vanipy/sambung/MainActivity.kt": 19
+  },
+  "lines": {
+   "com/vanipy/sambung/MainActivity.kt": 60
+  }
+ }
+}
