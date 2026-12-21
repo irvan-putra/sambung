@@ -19,8 +19,8 @@ import org.json.JSONObject
 class MainActivity : Activity() {
 
     internal lateinit var webView: WebView
-    private var pendingSharedText: String? = null
-    private var shareDeliveryAttempts = 0
+    internal var pendingSharedText: String? = null
+    internal var shareDeliveryAttempts = 0
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -101,14 +101,21 @@ class MainActivity : Activity() {
         // receipt; retry briefly while sambungReceive is not there yet.
         val js = "window.sambungReceive ? (window.sambungReceive(" +
             JSONObject.quote(text) + "), 'ok') : 'not-ready'"
-        webView.evaluateJavascript(js) { result ->
-            if (result != null && result.contains("ok")) {
-                pendingSharedText = null
-                shareDeliveryAttempts = 0
-            } else if (pendingSharedText != null && shareDeliveryAttempts < 20) {
-                shareDeliveryAttempts++
-                webView.postDelayed({ deliverPendingShare() }, 250)
-            }
+        webView.evaluateJavascript(js) { result -> onShareDelivered(result) }
+    }
+
+    /**
+     * What the page's answer means: it took the text, or it was not ready and the delivery waits and
+     * tries again briefly. A method of its own because the callback it is called from cannot be
+     * driven in a unit test: the WebView's answer is the platform's, not the test's.
+     */
+    internal fun onShareDelivered(result: String?) {
+        if (result != null && result.contains("ok")) {
+            pendingSharedText = null
+            shareDeliveryAttempts = 0
+        } else if (pendingSharedText != null && shareDeliveryAttempts < 20) {
+            shareDeliveryAttempts++
+            webView.postDelayed({ deliverPendingShare() }, 250)
         }
     }
 }

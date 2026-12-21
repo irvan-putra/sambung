@@ -180,4 +180,48 @@ class MainActivityTest {
         override fun getMethod(): String = "GET"
         override fun getRequestHeaders(): MutableMap<String, String> = mutableMapOf()
     }
+
+    @Test
+    fun aPageThatTookTheTextIsNotAskedAgain() {
+        val a = activity(shareIntent("shared words"))
+
+        a.onShareDelivered("ok")
+
+        assertNull("the delivery is done", a.pendingSharedText)
+        assertEquals("and the retry count starts over", 0, a.shareDeliveryAttempts)
+    }
+
+    @Test
+    fun aPageThatIsNotReadyYetIsAskedAgain() {
+        val a = activity(shareIntent("shared words"))
+
+        a.onShareDelivered("not-ready")
+        shadowOf(android.os.Looper.getMainLooper()).idle()
+
+        assertEquals("the text is still waiting", "shared words", a.pendingSharedText)
+        assertEquals("and one retry has been spent", 1, a.shareDeliveryAttempts)
+    }
+
+    @Test
+    fun theRetriesStopAfterTwenty() {
+        val a = activity(shareIntent("shared words"))
+
+        repeat(25) {
+            a.onShareDelivered("not-ready")
+            shadowOf(android.os.Looper.getMainLooper()).idle()
+        }
+
+        assertEquals("the page is not asked forever", 20, a.shareDeliveryAttempts)
+        assertEquals("and the text is kept for the next share or page", "shared words", a.pendingSharedText)
+    }
+
+    @Test
+    fun aPageThatAnswersNothingIsAskedAgainToo() {
+        val a = activity(shareIntent("shared words"))
+
+        a.onShareDelivered(null)
+        shadowOf(android.os.Looper.getMainLooper()).idle()
+
+        assertEquals("no answer is not an answer", 1, a.shareDeliveryAttempts)
+    }
 }
