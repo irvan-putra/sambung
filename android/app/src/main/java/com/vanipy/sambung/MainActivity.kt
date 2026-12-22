@@ -22,6 +22,15 @@ class MainActivity : Activity() {
     internal var pendingSharedText: String? = null
     internal var shareDeliveryAttempts = 0
 
+    /**
+     * The page's answer, as a value a test can hand in. The WebView's callback is the platform's and
+     * never runs under Robolectric, so the callback is a field of its own and the test calls it.
+     */
+    internal val deliveryCallback = android.webkit.ValueCallback<String> { onShareDelivered(it) }
+
+    /** The retry the page's "not ready" answer schedules, for the same reason. */
+    internal val retryDelivery = Runnable { deliverPendingShare() }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         val webView = WebView(this)
@@ -82,8 +91,10 @@ class MainActivity : Activity() {
         handleShareIntent(intent)
     }
 
-    private fun handleShareIntent(intent: Intent?) {
-        if (intent?.action == Intent.ACTION_SEND && intent.type == "text/plain") {
+    private fun handleShareIntent(intent: Intent) {
+        // Both callers, onCreate and onNewIntent, always hand over an Intent, so the parameter is
+        // not nullable and there is no null side to check.
+        if (intent.action == Intent.ACTION_SEND && intent.type == "text/plain") {
             val text = intent.getStringExtra(Intent.EXTRA_TEXT)
             if (!text.isNullOrEmpty()) {
                 pendingSharedText = text
@@ -94,14 +105,15 @@ class MainActivity : Activity() {
 
     private fun deliverPendingShare() {
         val text = pendingSharedText ?: return
-        if (!::webView.isInitialized) return
+        // onCreate assigns the WebView before any delivery can run, so there is no uninitialised
+        // state to guard against here.
         // Hand the shared text to the page's reply box; JSON-quote for safety.
         // onCreate and onPageFinished can fire before the page's module
         // scripts ran, so only drop the pending text once the page confirms
         // receipt; retry briefly while sambungReceive is not there yet.
         val js = "window.sambungReceive ? (window.sambungReceive(" +
             JSONObject.quote(text) + "), 'ok') : 'not-ready'"
-        webView.evaluateJavascript(js) { result -> onShareDelivered(result) }
+        webView.evaluateJavascript(js, deliveryCallback)
     }
 
     /**
@@ -115,7 +127,7 @@ class MainActivity : Activity() {
             shareDeliveryAttempts = 0
         } else if (pendingSharedText != null && shareDeliveryAttempts < 20) {
             shareDeliveryAttempts++
-            webView.postDelayed({ deliverPendingShare() }, 250)
+            webView.postDelayed(retryDelivery, 250)
         }
     }
 }

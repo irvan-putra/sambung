@@ -242,4 +242,28 @@ class MainActivityTest {
         assertEquals("there is nothing to retry", 0, a.shareDeliveryAttempts)
         assertNull("and no script was run", lastScript(a))
     }
+
+    @Test
+    fun theDeliveryCallbackIsTheOneThePageAnswers() {
+        val a = activity()
+        a.pendingSharedText = "shared text"
+
+        a.deliveryCallback.onReceiveValue("ok")
+
+        assertNull("the page took it", a.pendingSharedText)
+        assertEquals("and the attempts are reset", 0, a.shareDeliveryAttempts)
+    }
+
+    @Test
+    fun theRetryIsWhatThePageNotBeingReadySchedules() {
+        val a = activity()
+        a.pendingSharedText = "shared text"
+        a.shareDeliveryAttempts = 3
+
+        a.retryDelivery.run()
+
+        val delivered = org.robolectric.Shadows.shadowOf(a.webView).lastEvaluatedJavascript
+        assertTrue("the retry hands the text over again: " + delivered, delivered.contains("sambungReceive"))
+        assertEquals("the text is still pending until the page takes it", "shared text", a.pendingSharedText)
+    }
 }
