@@ -80,6 +80,9 @@ if (checked.ok) {
 
 ## Development
 
+After cloning, run `sh ci/install-hooks.sh` once, so the identity check runs
+before every commit.
+
 - SDK tests: `node --test tests/test_sambung.mjs` (Node 18+; CI uses Node 20).
 - Android build: `gradle -p android :app:assembleDebug` (JDK 17, Gradle 8.7).
   The build syncs `web/` and `sdk/` into the app assets - edit them there,
