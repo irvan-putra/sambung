@@ -106,6 +106,7 @@ release before publishing.
 
 - [#3 Coverage gate at 100%, no exclusions: JVM unit tests, the ratchet, and the emulator smoke in the check list](https://github.com/irvan-putra/sambung/issues/3)
 - [#4 Measure what the web page's scripts run in a browser](https://github.com/irvan-putra/sambung/issues/4)
+- **The three questions before a brief is packed for an assistant (idea).** Keeping the person in the loop answers the second of [Yoga's three questions](https://vanipy.com/kaji/ai-subset-software-engineering/) for the handoff itself; the other two are whether the request should go to an assistant at all and whether the person ends up better off than doing the work themselves. Nothing built. Tracked as issue #5.
 
 ## License
 
