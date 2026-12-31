@@ -108,6 +108,12 @@ release before publishing.
 - [#4 Measure what the web page's scripts run in a browser](https://github.com/irvan-putra/sambung/issues/4)
 - **The three questions before a brief is packed for an assistant (idea).** Keeping the person in the loop answers the second of [Yoga's three questions](https://vanipy.com/kaji/ai-subset-software-engineering/) for the handoff itself; the other two are whether the request should go to an assistant at all and whether the person ends up better off than doing the work themselves. Nothing built. Tracked as issue #5.
 
+- [Awaiting-reply pill](https://github.com/irvan-putra/sambung/issues/2)
+- [Roadmap: the three questions before a brief is packed for an assistant](https://github.com/irvan-putra/sambung/issues/5)
+- [Coverage gate at 100%, no exclusions: JVM unit tests, the ratchet, and the emulator smoke in the check list](https://github.com/irvan-putra/sambung/issues/3)
+- [Measure what the web page's scripts run in a browser](https://github.com/irvan-putra/sambung/issues/4)
+- [A failing unit test leaves no report](https://github.com/irvan-putra/sambung/issues/9)
+
 ## License
 
 AGPL-3.0. See `LICENSE`.
